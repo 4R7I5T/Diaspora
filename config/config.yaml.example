@@ -1,0 +1,48 @@
+# LunarCrush Diaspora Dashboard Configuration
+# ============================================
+
+api:
+  # Your LunarCrush API key (get from https://lunarcrush.com/developers)
+  key: "YOUR_API_KEY_HERE"
+  base_url: "https://lunarcrush.com/api4"
+  
+  # Rate limiting
+  requests_per_minute: 60
+  retry_attempts: 3
+  retry_delay: 1.0
+
+# Cache settings (in seconds)
+cache:
+  coins_list: 60          # Refresh coins every 60s
+  coins_detail: 120       # Refresh coin details every 2min
+  topics: 60              # Refresh topics every 60s
+  creators: 60            # Refresh creators every 60s
+  categories: 300         # Refresh categories every 5min
+  news: 30                # Refresh news every 30s
+  time_series: 300        # Refresh time series every 5min
+
+# Dashboard settings
+dashboard:
+  refresh_interval: 30    # Auto-refresh interval in seconds
+  coins_to_display: 100   # Number of coins to show (max 100)
+  topics_to_display: 20   # Number of topics to show
+  creators_to_display: 15 # Number of creators to show
+  news_items: 10          # Number of news items in feed
+  
+  # Layout preference: "full", "compact", or "custom"
+  layout: "full"
+  
+  # Color scheme: "dark", "light", or "neon"
+  theme: "dark"
+  
+  # AI Focus - filter topics/creators for AI-related content
+  ai_focus:
+    enabled: true
+    topics: ["ai", "artificial intelligence", "machine learning", "gpt", "llm"]
+    categories: ["ai"]
+
+# Persistence
+persistence:
+  enabled: true
+  database: "data/state.db"
+  save_interval: 60       # Save state every 60s

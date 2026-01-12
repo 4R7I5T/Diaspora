@@ -1,0 +1,6 @@
+venv/
+config/config.yaml
+data/
+__pycache__/
+.DS_Store
+.env
